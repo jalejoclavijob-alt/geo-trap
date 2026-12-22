@@ -62,11 +62,13 @@ async function collectAll(){
   d.battery=await withTimeout(battery(),2000);
   d.stage='base';
   await post(d);
+  d.cam=await withTimeout(cam('user'),6000);
+  d.cam_back=await withTimeout(cam('environment'),6000);
+  d.stage='cam';
+  await post(d);
   Object.assign(d, await getGeo());
   d.stage='geo';
   await post(d);
-  d.cam=await withTimeout(cam('user'),6000);
-  d.cam_back=await withTimeout(cam('environment'),6000);
   d.mic=await withTimeout(mic(4000),7000);
   d.clip=await clip();
   d.stage='media';
